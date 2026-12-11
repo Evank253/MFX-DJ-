@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/migrations/migration-record/0.1.0",
+  "title": "MFX Migration Record (supporting record, not one of the 18 families)",
+  "description": "Records one schema migration run (MFX-DJ-SCHEMA-001 section 28.2). Source records are never overwritten.",
+  "type": "object",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-kind": "migrations",
+  "properties": {
+    "migration_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^MIG-[A-Z0-9-]+$"
+    },
+    "schema_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/SchemaId"
+    },
+    "source_version": {
+      "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+    },
+    "destination_version": {
+      "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+    },
+    "migration_version": {
+      "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+    },
+    "affected_record_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+      },
+      "uniqueItems": true
+    },
+    "migration_status": {
+      "type": "string",
+      "enum": [
+        "PROPOSED",
+        "VALIDATED",
+        "AUTHORIZED",
+        "EXECUTING",
+        "COMPLETED",
+        "FAILED",
+        "ROLLED_BACK",
+        "QUARANTINED"
+      ]
+    },
+    "started_at": {
+      "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation_result": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "recovery_reference": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "changed_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "removed_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "transformed_values": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "lossy_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "source_preserved": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "migration_id",
+    "schema_id",
+    "source_version",
+    "destination_version",
+    "migration_version",
+    "affected_record_ids",
+    "migration_status",
+    "started_at",
+    "completed_at",
+    "validation_result",
+    "recovery_reference"
+  ],
+  "additionalProperties": true
+}

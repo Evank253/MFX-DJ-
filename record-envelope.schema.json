@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0",
+  "title": "MFX Universal Record Envelope",
+  "description": "Universal envelope for persistent records. id is the canonical record identity. Family identifiers (project_id, asset_id, timeline_id, preservation_id) are aliases only where the architecture defines them, and must equal id (semantic validator). lifecycle_status is a string here; each family constrains it to its allowed state set.",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-kind": "common",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "record_type": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "schema_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/SchemaId"
+    },
+    "schema_version": {
+      "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+    },
+    "owner_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UserId"
+    },
+    "created_at": {
+      "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+    },
+    "updated_at": {
+      "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+    },
+    "revision_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "additionalProperties": true
+}

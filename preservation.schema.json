@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/preservation/0.1.0",
+  "title": "MFX Preservation",
+  "description": "Preservation records, integrity records and transformation lineage.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-017",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-PRESERVE",
+  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
+  "x-mfx-record-types": [
+    "PRESERVATION_RECORD",
+    "TRANSFORMATION_RECORD"
+  ],
+  "x-mfx-alias-of-id": [
+    "preservation_id"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-017"
+    },
+    "record_type": {
+      "enum": [
+        "PRESERVATION_RECORD",
+        "TRANSFORMATION_RECORD"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "PRESERVATION_RECORD"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/PreservationRecordBody"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "TRANSFORMATION_RECORD"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/TransformationRecordBody"
+      }
+    }
+  ],
+  "$defs": {
+    "PreservationRecordBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "PRESERVATION_RECORD"
+        },
+        "preservation_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "artifact_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "revision_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "content_hash": {
+          "$ref": "https://schemas.mfx-dj.local/common/hash/0.1.0#/$defs/ContentHash"
+        },
+        "hash_algorithm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          },
+          "uniqueItems": true
+        },
+        "transformation_id": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "storage_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "preservation_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/PreservationStatus"
+        },
+        "integrity_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/IntegrityStatus"
+        },
+        "availability_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/AvailabilityStatus"
+        },
+        "timestamp": {
+          "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "preservation_id",
+        "project_id",
+        "artifact_id",
+        "revision_id",
+        "content_hash",
+        "hash_algorithm",
+        "source_references",
+        "transformation_id",
+        "storage_reference",
+        "preservation_status",
+        "integrity_status",
+        "timestamp",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "A hash does not establish availability, ownership, permission, authorization, usability or reconstructability."
+    },
+    "TransformationRecordBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "TRANSFORMATION_RECORD"
+        },
+        "transformation_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "operation_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "source_artifact_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          },
+          "uniqueItems": true
+        },
+        "output_artifact_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "producing_component": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "component_version": {
+          "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+        },
+        "operation_version": {
+          "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+        },
+        "parameters_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requester_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UserId"
+        },
+        "authorization_id": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_status": {
+          "type": "string",
+          "enum": [
+            "PROPOSED",
+            "VALIDATED",
+            "AUTHORIZED",
+            "EXECUTING",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED",
+            "REVOKED"
+          ]
+        },
+        "created_at": {
+          "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "transformation_id",
+        "operation_id",
+        "source_artifact_ids",
+        "output_artifact_ids",
+        "producing_component",
+        "component_version",
+        "operation_version",
+        "parameters_reference",
+        "requester_id",
+        "authorization_id",
+        "execution_status",
+        "created_at",
+        "completed_at",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Transformation outputs are new artifacts; source artifacts are never overwritten."
+    }
+  },
+  "additionalProperties": true
+}

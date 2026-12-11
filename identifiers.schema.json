@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/common/identifiers/0.1.0",
+  "title": "MFX Shared Identifiers",
+  "description": "Canonical identifier types. UUID is the only identifier representation for record identities; UserId is UUID or identity-provider subject; ModelId is string.",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-kind": "common",
+  "type": "object",
+  "$defs": {
+    "UUID": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "description": "RFC 4122 UUID textual form."
+    },
+    "NullableUUID": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "UserId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "ModelId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "ProjectId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "AssetId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "RevisionId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "TrackId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "EventId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "OperationId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "JobId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "DeviceId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "SessionId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "PluginId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "TransformationId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "AuthorizationId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "TimelineId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "ChannelId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "InstrumentId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "VocalSessionId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "PreservationId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "AudioClockId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "SyncId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    },
+    "ConflictId": {
+      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+    }
+  }
+}

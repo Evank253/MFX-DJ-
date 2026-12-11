@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/ai-operation/0.1.0",
+  "title": "MFX AI Operation",
+  "description": "AI requests, proposals, validations, authorization references, executions and results.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-013",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-AI-DIRECTOR",
+  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
+  "x-mfx-record-types": [
+    "AI_OPERATION"
+  ],
+  "x-mfx-alias-of-id": [],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-013"
+    },
+    "record_type": {
+      "enum": [
+        "AI_OPERATION"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "AI_OPERATION"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/AiOperationBody"
+      }
+    }
+  ],
+  "$defs": {
+    "AiOperationBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "AI_OPERATION"
+        },
+        "operation_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "requester_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UserId"
+        },
+        "provider_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "model_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/ModelId"
+        },
+        "model_version": {
+          "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+        },
+        "task_type": {
+          "type": "string",
+          "enum": [
+            "PROMPT_TO_MIX",
+            "AI_DJ",
+            "PRODUCER",
+            "ARRANGER",
+            "REMIX",
+            "STEMS",
+            "VOCAL",
+            "MASTERING",
+            "ANALYSIS"
+          ]
+        },
+        "input_references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reference_type": {
+                "type": "string",
+                "enum": [
+                  "ASSET",
+                  "PROJECT",
+                  "TIMELINE",
+                  "REVISION",
+                  "VOCAL_SESSION",
+                  "MIDI_SEQUENCE",
+                  "DECK",
+                  "MIXER",
+                  "RENDER_JOB"
+                ]
+              },
+              "reference_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              }
+            },
+            "required": [
+              "reference_type",
+              "reference_id"
+            ]
+          }
+        },
+        "proposed_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProposedAction"
+          }
+        },
+        "authorization_reference": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_status": {
+          "type": "string",
+          "enum": [
+            "REQUESTED",
+            "ANALYZING",
+            "PROPOSED",
+            "VALIDATING",
+            "AWAITING_AUTHORIZATION",
+            "AUTHORIZED",
+            "EXECUTING",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED",
+            "REVOKED"
+          ]
+        },
+        "output_references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reference_type": {
+                "type": "string",
+                "enum": [
+                  "ASSET",
+                  "PROJECT",
+                  "TIMELINE",
+                  "REVISION",
+                  "VOCAL_SESSION",
+                  "MIDI_SEQUENCE",
+                  "DECK",
+                  "MIXER",
+                  "RENDER_JOB"
+                ]
+              },
+              "reference_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              }
+            },
+            "required": [
+              "reference_type",
+              "reference_id"
+            ]
+          }
+        },
+        "provider_substitutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "original_provider_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "substituted_provider_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "original_provider_id",
+              "substituted_provider_id",
+              "reason"
+            ]
+          }
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "operation_id",
+        "project_id",
+        "requester_id",
+        "provider_id",
+        "model_id",
+        "model_version",
+        "task_type",
+        "input_references",
+        "proposed_actions",
+        "authorization_reference",
+        "execution_status",
+        "output_references",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Recommendations remain distinguishable from execution. Consequential operations must reference authorization."
+    },
+    "ProposedAction": {
+      "type": "object",
+      "properties": {
+        "action_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "action_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "ASSET",
+            "PROJECT",
+            "TIMELINE",
+            "REVISION",
+            "VOCAL_SESSION",
+            "MIDI_SEQUENCE",
+            "DECK",
+            "MIXER",
+            "RENDER_JOB"
+          ]
+        },
+        "target_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "consequential": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action_id",
+        "action_type",
+        "target_type",
+        "target_id",
+        "consequential"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

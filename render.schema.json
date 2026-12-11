@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/render/0.1.0",
+  "title": "MFX Render",
+  "description": "Durable audio, video and production rendering job records with output registration.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-016",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-RENDER-API",
+  "x-mfx-owner-status": "CONFLICT_UNRESOLVED",
+  "x-mfx-record-types": [
+    "RENDER_JOB"
+  ],
+  "x-mfx-alias-of-id": [],
+  "x-mfx-owner-alternatives": [
+    "MFX-RENDER-API (MFX-DJ-OWNERSHIP-001 section 7)",
+    "Proposed MFX-RENDER-ENGINE (brief table)"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-016"
+    },
+    "record_type": {
+      "enum": [
+        "RENDER_JOB"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "RENDER_JOB"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/RenderJobBody"
+      }
+    }
+  ],
+  "$defs": {
+    "RenderJobBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "RENDER_JOB"
+        },
+        "job_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "source_revision_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "source_asset_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "render_type": {
+          "type": "string",
+          "enum": [
+            "AUDIO",
+            "STEMS",
+            "MASTER",
+            "VOCAL",
+            "VIDEO",
+            "VISUAL",
+            "ALTERNATE_MIX",
+            "PREVIEW"
+          ]
+        },
+        "output_format": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9]+$"
+        },
+        "sample_rate": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SampleRate"
+        },
+        "bit_depth": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "enum": [
+                16,
+                24,
+                32
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channel_configuration": {
+          "type": "object",
+          "properties": {
+            "channel_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "channel_layout": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "channel_count"
+          ]
+        },
+        "processing_configuration": {
+          "type": "object"
+        },
+        "requester_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UserId"
+        },
+        "authorization_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "job_status": {
+          "type": "string",
+          "enum": [
+            "QUEUED",
+            "VALIDATING",
+            "PROCESSING",
+            "FINALIZING",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        },
+        "output_asset_id": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error_reference": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "job_id",
+        "project_id",
+        "source_revision_id",
+        "source_asset_ids",
+        "render_type",
+        "output_format",
+        "sample_rate",
+        "bit_depth",
+        "channel_configuration",
+        "processing_configuration",
+        "requester_id",
+        "authorization_id",
+        "job_status",
+        "output_asset_id",
+        "error_reference",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Ownership: MFX-SCH-016 owner is UNRESOLVED (see reports/unresolved-issues.md, UD-001)."
+    }
+  },
+  "additionalProperties": true
+}

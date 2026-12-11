@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0",
+  "title": "MFX Lifecycle",
+  "description": "Shared lifecycle and status vocabularies. Families may define specialised lifecycle states that refine the envelope's lifecycle_status string.",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-kind": "common",
+  "type": "object",
+  "$defs": {
+    "LifecycleStatus": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "ARCHIVED",
+        "SUPERSEDED",
+        "DELETED_PENDING",
+        "DELETED"
+      ]
+    },
+    "PreservationStatus": {
+      "type": "string",
+      "enum": [
+        "PROPOSED",
+        "REGISTERED",
+        "HASHED",
+        "VERIFIED",
+        "PRESERVED",
+        "ARCHIVED",
+        "MISSING",
+        "CORRUPTED",
+        "QUARANTINED"
+      ]
+    },
+    "IntegrityStatus": {
+      "type": "string",
+      "enum": [
+        "NOT_CHECKED",
+        "VERIFIED",
+        "MISMATCH",
+        "MISSING",
+        "UNREADABLE",
+        "INCOMPLETE",
+        "UNSUPPORTED"
+      ]
+    },
+    "AvailabilityStatus": {
+      "type": "string",
+      "enum": [
+        "AVAILABLE",
+        "MISSING",
+        "UNREADABLE",
+        "OFFLINE",
+        "UNKNOWN"
+      ]
+    },
+    "PermissionCategory": {
+      "type": "string",
+      "enum": [
+        "PROJECT_READ",
+        "PROJECT_MODIFY",
+        "ASSET_READ",
+        "ASSET_CREATE",
+        "AUDIO_RECORD",
+        "AI_EXECUTE",
+        "VOICE_MODEL_ACCESS",
+        "EXPORT",
+        "SHARE",
+        "DELETE",
+        "RESTORE"
+      ]
+    },
+    "AudioSynchronizationState": {
+      "type": "string",
+      "enum": [
+        "LOCKED",
+        "UNLOCKED",
+        "DRIFTING",
+        "UNAVAILABLE"
+      ]
+    }
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/beat-pad/0.1.0",
+  "title": "MFX Beat Pad",
+  "description": "Floating beat-pad configuration, pad assignments, input mappings and sequencer patterns with performance events.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-010",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-PAD-SEQUENCER",
+  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
+  "x-mfx-record-types": [
+    "BEAT_PAD_CONFIGURATION"
+  ],
+  "x-mfx-alias-of-id": [],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-010"
+    },
+    "record_type": {
+      "enum": [
+        "BEAT_PAD_CONFIGURATION"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "BEAT_PAD_CONFIGURATION"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/BeatPadConfigurationBody"
+      }
+    }
+  ],
+  "$defs": {
+    "BeatPadConfigurationBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "BEAT_PAD_CONFIGURATION"
+        },
+        "pad_configuration_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "layout": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            }
+          },
+          "required": [
+            "rows",
+            "columns"
+          ]
+        },
+        "pad_assignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Pad"
+          }
+        },
+        "input_mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mapping_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "input_kind": {
+                "type": "string",
+                "enum": [
+                  "KEYBOARD",
+                  "TOUCH",
+                  "MIDI",
+                  "MOUSE"
+                ]
+              },
+              "input_key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "pad_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "allow_shared_input": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "mapping_id",
+              "input_kind",
+              "input_key",
+              "pad_id"
+            ]
+          }
+        },
+        "sequencer_configuration": {
+          "type": "object",
+          "properties": {
+            "patterns": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Pattern"
+              }
+            }
+          },
+          "required": [
+            "patterns"
+          ]
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "pad_configuration_id",
+        "project_id",
+        "layout",
+        "pad_assignments",
+        "input_mappings",
+        "sequencer_configuration",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Performance events must be convertible into editable timeline events (trigger_ticks at canonical PPQ)."
+    },
+    "Pad": {
+      "type": "object",
+      "properties": {
+        "pad_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "pad_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "sample_asset_id": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pitch": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "color": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16
+        },
+        "playback_mode": {
+          "type": "string",
+          "enum": [
+            "ONE_SHOT",
+            "LOOP",
+            "HOLD",
+            "GATE",
+            "TOGGLE"
+          ]
+        },
+        "loop_configuration": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "loop_length_ticks": {
+                  "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/MfxTicks"
+                }
+              },
+              "required": [
+                "loop_length_ticks"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effects_reference": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trigger_configuration": {
+          "type": "object",
+          "properties": {
+            "trigger_mode": {
+              "type": "string",
+              "enum": [
+                "IMMEDIATE",
+                "QUANTIZED"
+              ]
+            },
+            "quantization_ticks": {
+              "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/MfxTicks"
+            }
+          },
+          "required": [
+            "trigger_mode"
+          ]
+        }
+      },
+      "required": [
+        "pad_id",
+        "pad_number",
+        "sample_asset_id",
+        "volume",
+        "pitch",
+        "playback_mode",
+        "trigger_configuration"
+      ]
+    },
+    "Pattern": {
+      "type": "object",
+      "properties": {
+        "pattern_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "pattern_length_ticks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quantization_ticks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tempo_reference": {
+          "type": "object",
+          "properties": {
+            "timeline_id": {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            "tempo_map_version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "timeline_id",
+            "tempo_map_version"
+          ]
+        },
+        "step_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pad_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "velocity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 127
+              }
+            },
+            "required": [
+              "step_index",
+              "pad_id",
+              "velocity"
+            ]
+          }
+        },
+        "velocity_data": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 127
+          }
+        },
+        "performance_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "event_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "pad_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "trigger_ticks": {
+                "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/MfxTicks"
+              },
+              "velocity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 127
+              },
+              "duration_ticks": {
+                "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/MfxTicks"
+              },
+              "quantization_reference": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_device_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              }
+            },
+            "required": [
+              "event_id",
+              "pad_id",
+              "trigger_ticks",
+              "velocity",
+              "duration_ticks",
+              "source_device_id"
+            ]
+          }
+        }
+      },
+      "required": [
+        "pattern_id",
+        "pattern_length_ticks",
+        "quantization_ticks",
+        "tempo_reference",
+        "step_events",
+        "velocity_data",
+        "performance_events"
+      ]
+    },
+    "PerformanceEvent": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "pad_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "trigger_ticks": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/MfxTicks"
+        },
+        "velocity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 127
+        },
+        "duration_ticks": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/MfxTicks"
+        },
+        "quantization_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_device_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        }
+      },
+      "required": [
+        "event_id",
+        "pad_id",
+        "trigger_ticks",
+        "velocity",
+        "duration_ticks",
+        "source_device_id"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/project/0.1.0",
+  "title": "MFX Project",
+  "description": "Canonical project record and project revision registry entries (MFX-DJ-SCHEMA-001 section 7).",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-001",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-PROJECT",
+  "x-mfx-owner-status": "PROPOSED_PER_SCHEMA_001_AND_OWNERSHIP_001",
+  "x-mfx-record-types": [
+    "PROJECT",
+    "PROJECT_REVISION"
+  ],
+  "x-mfx-alias-of-id": [
+    "project_id"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-001"
+    },
+    "record_type": {
+      "enum": [
+        "PROJECT",
+        "PROJECT_REVISION"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "PROJECT"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/ProjectBody"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "PROJECT_REVISION"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/ProjectRevisionBody"
+      }
+    }
+  ],
+  "$defs": {
+    "ProjectBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "PROJECT"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "project_type": {
+          "type": "string",
+          "enum": [
+            "DJ_PERFORMANCE",
+            "MUSIC_PRODUCTION",
+            "REMIX",
+            "MASHUP",
+            "VOCAL_PRODUCTION",
+            "VIDEO_MIXING",
+            "HYBRID_PRODUCTION",
+            "GENERAL"
+          ]
+        },
+        "current_revision_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "schema_versions": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^MFX-SCH-\\d{3}$"
+          },
+          "additionalProperties": {
+            "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+          },
+          "required": [
+            "MFX-SCH-001"
+          ]
+        },
+        "sample_rate": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SampleRate"
+        },
+        "channel_configuration": {
+          "type": "object",
+          "properties": {
+            "channel_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "channel_layout": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "channel_count"
+          ]
+        },
+        "tempo_map_reference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeline_reference": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asset_manifest_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform_requirements": {
+          "type": "object"
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "project_id",
+        "project_name",
+        "project_type",
+        "current_revision_id",
+        "schema_versions",
+        "sample_rate",
+        "channel_configuration",
+        "asset_manifest_reference",
+        "platform_requirements",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Canonical project record. project_id is an alias of id."
+    },
+    "ProjectRevisionBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "PROJECT_REVISION"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "revision_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "parent_revision_id": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_summary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "project_id",
+        "revision_id",
+        "parent_revision_id",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Project revision registry record (IMPL-DEC-003): required so that project revision references can resolve."
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/common/timing/0.1.0",
+  "title": "MFX Timing Primitives",
+  "description": "Exact timing primitives. Audio positions are integer samples scoped to an audio_clock_id and sample_rate. Musical positions are integer MFX_TICKS at a declared ticks-per-quarter-note (PPQ). No floating-point time values are defined. Conversion rules are in mfx/timing.py and the timing specification in reports/.",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-kind": "common",
+  "type": "object",
+  "$defs": {
+    "SampleRate": {
+      "type": "integer",
+      "minimum": 8000,
+      "maximum": 384000
+    },
+    "SamplePosition": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "MfxTicks": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Integer ticks at the declared PPQ."
+    },
+    "Ppq": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "AudioPosition": {
+      "type": "object",
+      "properties": {
+        "audio_clock_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "sample_rate": {
+          "$ref": "#/$defs/SampleRate"
+        },
+        "sample_position": {
+          "$ref": "#/$defs/SamplePosition"
+        }
+      },
+      "required": [
+        "audio_clock_id",
+        "sample_rate",
+        "sample_position"
+      ],
+      "additionalProperties": false,
+      "description": "Sample position is meaningful only within audio_clock_id and sample_rate."
+    },
+    "TempoMapEntry": {
+      "type": "object",
+      "properties": {
+        "start_tick": {
+          "$ref": "#/$defs/MfxTicks"
+        },
+        "microseconds_per_quarter": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "start_tick",
+        "microseconds_per_quarter"
+      ],
+      "additionalProperties": false
+    },
+    "TimeSignatureEntry": {
+      "type": "object",
+      "properties": {
+        "start_tick": {
+          "$ref": "#/$defs/MfxTicks"
+        },
+        "numerator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "denominator": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64
+          ]
+        }
+      },
+      "required": [
+        "start_tick",
+        "numerator",
+        "denominator"
+      ],
+      "additionalProperties": false
+    },
+    "RoundingPolicy": {
+      "type": "string",
+      "enum": [
+        "HALF_UP",
+        "HALF_EVEN",
+        "FLOOR",
+        "CEILING"
+      ]
+    },
+    "ConversionSpec": {
+      "type": "object",
+      "properties": {
+        "sample_rate": {
+          "$ref": "#/$defs/SampleRate"
+        },
+        "ppq": {
+          "$ref": "#/$defs/Ppq"
+        },
+        "tempo_map_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rounding_policy": {
+          "$ref": "#/$defs/RoundingPolicy"
+        }
+      },
+      "required": [
+        "sample_rate",
+        "ppq",
+        "tempo_map_version",
+        "rounding_policy"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

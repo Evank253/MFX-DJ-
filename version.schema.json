@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/common/version/0.1.0",
+  "title": "MFX Semantic Version",
+  "description": "MAJOR.MINOR.PATCH version strings. Schema, interface, project revision, artifact, application, component, plugin and model versions are independent identities.",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-kind": "common",
+  "type": "object",
+  "$defs": {
+    "Version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "SchemaId": {
+      "type": "string",
+      "pattern": "^MFX-SCH-\\d{3}$"
+    },
+    "ContractId": {
+      "type": "string",
+      "pattern": "^MFX-CONTRACT-\\d{3}$"
+    },
+    "InterfaceId": {
+      "type": "string",
+      "pattern": "^MFX-API-\\d{3}$"
+    }
+  }
+}

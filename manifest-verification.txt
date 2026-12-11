@@ -1,0 +1,3 @@
+manifest entries: 177
+files on disk (excluding ['manifests/SHA256SUMS', 'reports/manifest-verification.txt']): 177
+RESULT: PASS (177 verified, 0 failures)

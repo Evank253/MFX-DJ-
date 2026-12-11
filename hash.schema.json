@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/common/hash/0.1.0",
+  "title": "MFX Content Hash",
+  "description": "Content hash object. SHA-256 is the only algorithm with defined digest format in version 0.1.0. Other algorithm names are structurally accepted and reported as UNSUPPORTED by the integrity layer.",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-kind": "common",
+  "type": "object",
+  "$defs": {
+    "ContentHash": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "encoding": {
+          "const": "hex"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value",
+        "encoding"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "algorithm": {
+            "const": "SHA-256"
+          }
+        },
+        "required": [
+          "algorithm"
+        ]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "Sha256Digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

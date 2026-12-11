@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/instrument/0.1.0",
+  "title": "MFX Instrument",
+  "description": "Virtual instrument and preset configuration with dependency reporting.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-011",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-INSTRUMENTS",
+  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
+  "x-mfx-record-types": [
+    "INSTRUMENT"
+  ],
+  "x-mfx-alias-of-id": [],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-011"
+    },
+    "record_type": {
+      "enum": [
+        "INSTRUMENT"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "INSTRUMENT"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/InstrumentBody"
+      }
+    }
+  ],
+  "$defs": {
+    "InstrumentBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "INSTRUMENT"
+        },
+        "instrument_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "instrument_type": {
+          "type": "string",
+          "enum": [
+            "SYNTHESIZER",
+            "DRUM_MACHINE",
+            "SAMPLER",
+            "BASS",
+            "KEYBOARD",
+            "PERCUSSION",
+            "OTHER"
+          ]
+        },
+        "instrument_version": {
+          "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "preset_reference": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preset_required": {
+          "type": "boolean"
+        },
+        "input_configuration": {
+          "type": "object",
+          "properties": {
+            "input_channels": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 64
+            },
+            "midi_input": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "input_channels",
+            "midi_input"
+          ]
+        },
+        "output_configuration": {
+          "type": "object",
+          "properties": {
+            "output_channels": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "output_channels"
+          ]
+        },
+        "parameter_state": {
+          "type": "object"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dependency_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "dependency_type": {
+                "type": "string",
+                "enum": [
+                  "PLUGIN",
+                  "PRESET",
+                  "SAMPLE_ASSET"
+                ]
+              },
+              "dependency_reference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "AVAILABLE",
+                  "MISSING",
+                  "UNSUPPORTED"
+                ]
+              }
+            },
+            "required": [
+              "dependency_id",
+              "dependency_type",
+              "dependency_reference",
+              "status"
+            ]
+          }
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "instrument_id",
+        "instrument_type",
+        "instrument_version",
+        "project_id",
+        "preset_reference",
+        "preset_required",
+        "input_configuration",
+        "output_configuration",
+        "parameter_state",
+        "dependencies",
+        "lifecycle_status",
+        "record_type"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

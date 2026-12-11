@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/synchronization/0.1.0",
+  "title": "MFX Synchronization",
+  "description": "Cross-device project synchronization and conflict records.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-018",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-SYNC-API",
+  "x-mfx-owner-status": "CONFLICT_UNRESOLVED",
+  "x-mfx-record-types": [
+    "SYNCHRONIZATION_RECORD",
+    "SYNC_CONFLICT"
+  ],
+  "x-mfx-alias-of-id": [],
+  "x-mfx-owner-alternatives": [
+    "MFX-SYNC-API (MFX-DJ-OWNERSHIP-001 section 7)"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-018"
+    },
+    "record_type": {
+      "enum": [
+        "SYNCHRONIZATION_RECORD",
+        "SYNC_CONFLICT"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "SYNCHRONIZATION_RECORD"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/SynchronizationRecordBody"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "SYNC_CONFLICT"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/SyncConflictBody"
+      }
+    }
+  ],
+  "$defs": {
+    "SynchronizationRecordBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SYNCHRONIZATION_RECORD"
+        },
+        "sync_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "source_device_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "destination_device_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "source_revision_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "destination_revision_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "synchronization_status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "TRANSFERRING",
+            "VALIDATING",
+            "COMPLETED",
+            "CONFLICT",
+            "FAILED",
+            "CANCELLED"
+          ]
+        },
+        "conflict_policy": {
+          "type": "string",
+          "enum": [
+            "RETAIN_ALL_REVISIONS",
+            "MANUAL_RESOLUTION_REQUIRED"
+          ]
+        },
+        "timestamp": {
+          "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+        },
+        "conflict_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          },
+          "uniqueItems": true
+        },
+        "asset_transfers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "asset_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "content_hash": {
+                "$ref": "https://schemas.mfx-dj.local/common/hash/0.1.0#/$defs/ContentHash"
+              },
+              "transfer_status": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "TRANSFERRED",
+                  "VERIFIED",
+                  "FAILED"
+                ]
+              }
+            },
+            "required": [
+              "asset_id",
+              "content_hash",
+              "transfer_status"
+            ]
+          }
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "sync_id",
+        "project_id",
+        "source_device_id",
+        "destination_device_id",
+        "source_revision_id",
+        "destination_revision_id",
+        "synchronization_status",
+        "conflict_policy",
+        "timestamp",
+        "conflict_ids",
+        "asset_transfers",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Project synchronization only. Musical beat synchronization is a separate concern. Last-write-wins is not a permitted policy."
+    },
+    "SyncConflictBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "SYNC_CONFLICT"
+        },
+        "conflict_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "source_revision_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "destination_revision_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "affected_record_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "conflict_type": {
+          "type": "string",
+          "enum": [
+            "CONCURRENT_EDIT",
+            "DELETE_MODIFY",
+            "TIMELINE_DIVERGENCE",
+            "ASSET_DIVERGENCE",
+            "OTHER"
+          ]
+        },
+        "detection_timestamp": {
+          "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+        },
+        "resolution_status": {
+          "type": "string",
+          "enum": [
+            "UNRESOLVED",
+            "RESOLVED",
+            "DEFERRED"
+          ]
+        },
+        "resolution_reference": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "conflict_id",
+        "project_id",
+        "source_revision_id",
+        "destination_revision_id",
+        "affected_record_ids",
+        "conflict_type",
+        "detection_timestamp",
+        "resolution_status",
+        "resolution_reference",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Conflicting revisions are retained. Ambiguous merges require explicit resolution."
+    }
+  },
+  "additionalProperties": true
+}

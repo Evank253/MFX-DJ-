@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/mixer/0.1.0",
+  "title": "MFX Mixer",
+  "description": "Mixer channels, crossfader, master output, cue and effects assignments.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-006",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-MIX",
+  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
+  "x-mfx-record-types": [
+    "MIXER"
+  ],
+  "x-mfx-alias-of-id": [],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-006"
+    },
+    "record_type": {
+      "enum": [
+        "MIXER"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "MIXER"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/MixerBody"
+      }
+    }
+  ],
+  "$defs": {
+    "MixerBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "MIXER"
+        },
+        "mixer_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "channel_assignments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "channel_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "deck_id": {
+                "anyOf": [
+                  {
+                    "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "crossfader_assignment": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "THRU",
+                  "NONE"
+                ]
+              },
+              "gain": {
+                "type": "number"
+              },
+              "volume": {
+                "type": "number",
+                "minimum": 0
+              },
+              "mute": {
+                "type": "boolean"
+              },
+              "solo": {
+                "type": "boolean"
+              },
+              "equalizer": {
+                "type": "object"
+              },
+              "filter": {
+                "type": "object"
+              },
+              "routing": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "channel_id",
+              "crossfader_assignment"
+            ]
+          }
+        },
+        "crossfader_configuration": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "curve": {
+              "type": "string",
+              "enum": [
+                "LINEAR",
+                "CONSTANT_POWER"
+              ]
+            }
+          },
+          "required": [
+            "position",
+            "curve"
+          ]
+        },
+        "master_output": {
+          "type": "object",
+          "properties": {
+            "route_id": {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            "channel_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          },
+          "required": [
+            "route_id",
+            "channel_count"
+          ]
+        },
+        "cue_configuration": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "cue_channel_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "enabled",
+            "cue_channel_ids"
+          ]
+        },
+        "effects_assignments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "effects_chain_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              },
+              "target_channel_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              }
+            },
+            "required": [
+              "effects_chain_id",
+              "target_channel_id"
+            ]
+          }
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "mixer_id",
+        "project_id",
+        "channel_assignments",
+        "crossfader_configuration",
+        "master_output",
+        "cue_configuration",
+        "effects_assignments",
+        "lifecycle_status",
+        "record_type"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

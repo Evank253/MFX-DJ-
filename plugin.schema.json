@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/plugin/0.1.0",
+  "title": "MFX Plugin",
+  "description": "Plugin identity, capability, compatibility, dependency and permission requirements.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-015",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-PLUGIN",
+  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
+  "x-mfx-record-types": [
+    "PLUGIN"
+  ],
+  "x-mfx-alias-of-id": [],
+  "x-mfx-lifecycle-note": "Specialised lifecycle; envelope lifecycle_status is refined by this family.",
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-015"
+    },
+    "record_type": {
+      "enum": [
+        "PLUGIN"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "PLUGIN"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/PluginBody"
+      }
+    }
+  ],
+  "$defs": {
+    "PluginBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "PLUGIN"
+        },
+        "plugin_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "publisher_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "plugin_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "version": {
+          "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+        },
+        "interface_version": {
+          "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "EFFECT",
+            "INSTRUMENT",
+            "ANALYZER",
+            "PROVIDER",
+            "OTHER"
+          ]
+        },
+        "supported_platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "WINDOWS",
+              "ANDROID",
+              "IOS",
+              "WEB"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PluginDependency"
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/PermissionCategory"
+          },
+          "uniqueItems": true
+        },
+        "input_contract": {
+          "$ref": "#/$defs/ContractRef"
+        },
+        "output_contract": {
+          "$ref": "#/$defs/ContractRef"
+        },
+        "resource_requirements": {
+          "type": "object"
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "enum": [
+            "DISCOVERED",
+            "INSPECTED",
+            "VALIDATED",
+            "AUTHORIZED",
+            "LOADED",
+            "DISABLED",
+            "FAILED"
+          ]
+        }
+      },
+      "required": [
+        "plugin_id",
+        "publisher_id",
+        "plugin_name",
+        "version",
+        "interface_version",
+        "category",
+        "supported_platforms",
+        "dependencies",
+        "permissions",
+        "input_contract",
+        "output_contract",
+        "resource_requirements",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Plugin lifecycle is specialised (DISCOVERED..FAILED); it refines the envelope lifecycle string."
+    },
+    "ContractRef": {
+      "type": "object",
+      "properties": {
+        "contract_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^MFX-CONTRACT-\\d{3}$"
+        },
+        "contract_version": {
+          "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
+        }
+      },
+      "required": [
+        "contract_id",
+        "contract_version"
+      ]
+    },
+    "PluginDependency": {
+      "type": "object",
+      "properties": {
+        "plugin_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "version_range": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "plugin_id",
+        "version_range"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

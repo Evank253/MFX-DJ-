@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/audio/0.1.0",
+  "title": "MFX Audio",
+  "description": "Audio device, audio channel and audio timing records. Three separate record types (Risk C) sharing one family identity.",
+  "type": "object",
+  "x-mfx-schema-id": "MFX-SCH-004",
+  "x-mfx-schema-version": "0.1.0",
+  "x-mfx-owner": "MFX-AUDIO",
+  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
+  "x-mfx-record-types": [
+    "AUDIO_DEVICE",
+    "AUDIO_CHANNEL",
+    "AUDIO_TIMING"
+  ],
+  "x-mfx-alias-of-id": [],
+  "properties": {
+    "schema_id": {
+      "const": "MFX-SCH-004"
+    },
+    "record_type": {
+      "enum": [
+        "AUDIO_DEVICE",
+        "AUDIO_CHANNEL",
+        "AUDIO_TIMING"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "record_type",
+    "schema_id",
+    "schema_version",
+    "owner_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "AUDIO_DEVICE"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/AudioDeviceBody"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "AUDIO_CHANNEL"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/AudioChannelBody"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "AUDIO_TIMING"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/AudioTimingBody"
+      }
+    }
+  ],
+  "$defs": {
+    "AudioDeviceBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "AUDIO_DEVICE"
+        },
+        "device_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "device_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "manufacturer": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "device_type": {
+          "type": "string",
+          "enum": [
+            "INPUT",
+            "OUTPUT",
+            "DUPLEX"
+          ]
+        },
+        "supported_sample_rates": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SampleRate"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "supported_channel_counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "supported_formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "current_configuration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AudioFormat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "device_status": {
+          "type": "string",
+          "enum": [
+            "AVAILABLE",
+            "ACTIVE",
+            "UNAVAILABLE",
+            "DISCONNECTED",
+            "ERROR"
+          ]
+        },
+        "capability_profile": {
+          "type": "object"
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "device_id",
+        "device_name",
+        "manufacturer",
+        "device_type",
+        "supported_sample_rates",
+        "supported_channel_counts",
+        "supported_formats",
+        "current_configuration",
+        "device_status",
+        "capability_profile",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Device discovery distinguishes availability from activation: ACTIVE requires a non-null current_configuration."
+    },
+    "AudioChannelBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "AUDIO_CHANNEL"
+        },
+        "channel_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "channel_type": {
+          "type": "string",
+          "enum": [
+            "DECK",
+            "MIXER_CHANNEL",
+            "MASTER",
+            "CUE",
+            "AUX",
+            "STEM",
+            "INSTRUMENT",
+            "VOCAL",
+            "RETURN"
+          ]
+        },
+        "source_asset_id": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Route"
+          }
+        },
+        "output_routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Route"
+          }
+        },
+        "gain": {
+          "type": "number"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mute": {
+          "type": "boolean"
+        },
+        "solo": {
+          "type": "boolean"
+        },
+        "processing_chain_id": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channel_status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "INACTIVE",
+            "ERROR"
+          ]
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "channel_id",
+        "project_id",
+        "channel_type",
+        "input_routes",
+        "output_routes",
+        "gain",
+        "volume",
+        "mute",
+        "solo",
+        "channel_status",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Gain range is an unresolved decision (UD-013); numeric unit is not fixed by MFX-DJ-SCHEMA-001."
+    },
+    "AudioTimingBody": {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "AUDIO_TIMING"
+        },
+        "audio_clock_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "sample_position": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SamplePosition"
+        },
+        "sample_rate": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SampleRate"
+        },
+        "buffer_position": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SamplePosition"
+        },
+        "playback_position": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SamplePosition"
+        },
+        "processing_latency_samples": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SamplePosition"
+        },
+        "timestamp": {
+          "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
+        },
+        "synchronization_state": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/AudioSynchronizationState"
+        },
+        "lifecycle_status": {
+          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        }
+      },
+      "required": [
+        "audio_clock_id",
+        "sample_position",
+        "sample_rate",
+        "buffer_position",
+        "playback_position",
+        "processing_latency_samples",
+        "timestamp",
+        "synchronization_state",
+        "lifecycle_status",
+        "record_type"
+      ],
+      "description": "Audio timing reference. The record id is NOT required to equal audio_clock_id (Risk D)."
+    },
+    "AudioFormat": {
+      "type": "object",
+      "properties": {
+        "sample_rate": {
+          "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/SampleRate"
+        },
+        "bit_depth": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "enum": [
+                8,
+                16,
+                20,
+                24,
+                32,
+                64
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sample_format": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "channel_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "channel_layout": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "buffer_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        }
+      },
+      "required": [
+        "sample_rate",
+        "channel_count",
+        "buffer_size"
+      ],
+      "description": "Audio format fields (INTERFACE-002 5.5/5.6)."
+    },
+    "Route": {
+      "type": "object",
+      "properties": {
+        "endpoint_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        },
+        "endpoint_type": {
+          "type": "string",
+          "enum": [
+            "DEVICE",
+            "CHANNEL",
+            "BUS"
+          ]
+        }
+      },
+      "required": [
+        "endpoint_id",
+        "endpoint_type"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
