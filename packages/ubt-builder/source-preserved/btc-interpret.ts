@@ -6,13 +6,15 @@
 import type { VerificationResult } from "./btc-crypto";
 
 export type Lang = "en" | "es" | "fr";
+
 export interface Explanation {
   field: string;
-  value: string;
+  value: string; // exact original value, copied verbatim
   text: string;
-  sourceRef: string;
+  sourceRef: string; // verification id + source header
   verified: boolean;
 }
+
 const T: Record<Lang, Record<string, (v: string) => string>> = {
   en: {
     version: (v) => `Block version ${v}: signals which consensus rules / soft-fork bits the miner supports.`,
@@ -51,6 +53,7 @@ const T: Record<Lang, Record<string, (v: string) => string>> = {
     bad: () => `Invalide : le hash calculé dépasse la cible. Preuve de travail non satisfaite.`,
   },
 };
+
 export function interpret(r: VerificationResult, lang: Lang): Explanation[] {
   const t = T[lang];
   const ref = `verification:${r.id} · header:${r.sourceHeaderHex.slice(0, 16)}…`;
@@ -69,6 +72,8 @@ export function interpret(r: VerificationResult, lang: Lang): Explanation[] {
     e("verdict", r.meetsTarget ? "valid" : "invalid", r.meetsTarget ? t.ok("") : t.bad("")),
   ];
 }
+
+/** Explains why input is malformed, without "fixing" it. */
 export function diagnose(input: string): string[] {
   const s = input.trim();
   const issues: string[] = [];
