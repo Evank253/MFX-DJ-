@@ -1,0 +1,9 @@
+{
+  "project_id": "example-dj-project",
+  "schema_version": "0.4.0",
+  "required_editable_roles": ["original_audio", "stems", "midi", "beat_pad", "vocal", "effects_automation", "arrangement", "ai_production", "plugin_dependencies", "project_history"],
+  "artifacts": [
+    {"artifact_id": "source-audio-001", "path": "assets/original-track.wav", "sha256": "REPLACE_WITH_SHA256", "size_bytes": 0, "editable_role": "original_audio", "depends_on": []},
+    {"artifact_id": "arrangement-001", "path": "project/arrangement.json", "sha256": "REPLACE_WITH_SHA256", "size_bytes": 0, "editable_role": "arrangement", "depends_on": ["source-audio-001"]}
+  ]
+}
