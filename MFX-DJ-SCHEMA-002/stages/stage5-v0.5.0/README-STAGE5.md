@@ -1,68 +1,75 @@
 # MFX-DJ-SCHEMA-002 — Stage 5 (v0.5.0)
 
-**Scope:** project-wide integrity, dependency checks, editable-structure verification, copy-on-write transactions, checkpoints, recovery, interrupted-job classification, device-transfer declarations, and audit reporting.
+**Stage:** Advanced Integrity, Recovery & Project Continuity  
+**Baseline:** Stage 4 v0.4.0  
+**Status:** Initial implementation built; local automated tests recorded as passing. Production readiness and release approval are not established.
 
-## What is implemented
+## Implemented scope
 
-- Read-only whole-project manifest verification with SHA-256 and byte-size checks.
-- Safe relative-path enforcement; path traversal and absolute paths are quarantined.
-- Duplicate artifact-ID detection, duplicate-content reporting, and dependency resolution.
-- Explicit editable-role coverage for original audio, stems, MIDI, beat-pad data, vocals, effects/automation, arrangement, AI production, plugin dependencies, and project history.
-- Copy-on-write checkpoint creation with a staging directory and atomic directory rename.
-- Recovery into a new destination only; an existing destination is never overwritten.
-- Recovery is COMPLETE only when the restored project passes integrity and editable-role verification.
+- Read-only whole-project manifest verification.
+- SHA-256 and byte-size verification for declared assets.
+- Missing, unreadable, mismatched, duplicate-ID, duplicate-content, and unsafe-path reporting.
+- Dependency reference validation.
+- Ten editable production roles: original audio, stems, MIDI, beat-pad data, vocal data, effects/automation, arrangement, AI production, plugin dependencies, and project history.
+- Copy-on-write checkpoint creation.
+- Recovery into a new destination only; existing destinations are not overwritten.
 - Copy-on-write transactional save with a journal and source preservation.
-- Interrupted save/render classification: a verified checkpoint creates a PARTIAL resume candidate, never a false COMPLETE render/save result.
-- Device-transfer declaration checks. This is local evidence validation, not remote-device connectivity or hardware verification.
-- JSON reports and a CLI.
-
-## Project manifest contract
-
-A project root must contain `project-manifest.json` with this general shape:
-
-```json
-{
-  "project_id": "project-123",
-  "schema_version": "0.4.0",
-  "required_editable_roles": ["original_audio", "stems", "midi", "beat_pad", "vocal", "effects_automation", "arrangement", "ai_production", "plugin_dependencies", "project_history"],
-  "artifacts": [
-    {"artifact_id":"asset-1", "path":"assets/source.wav", "sha256":"<64 hex chars>", "size_bytes":1234, "editable_role":"original_audio", "depends_on":[]}
-  ]
-}
-```
-
-Each artifact path is relative to the project root. SHA-256 is required for a VERIFIED result. A missing hash is NOT_CHECKED, not PASS. A duplicate content hash is reported, not automatically deleted: two distinct assets may legitimately have identical bytes.
+- Interrupted-job classification. A verified checkpoint creates a PARTIAL resume candidate, not a false COMPLETE render result.
+- Local device-transfer declaration checks.
+- JSON audit reports and a command-line interface.
 
 ## Run
 
+From the Stage 5 package root:
+
 ```bash
-python -m integrity_recovery verify /path/to/project
-python -m integrity_recovery checkpoint /path/to/project /path/to/checkpoints
-python -m integrity_recovery recover /path/to/checkpoints/checkpoint-id /path/to/new-project-location
+python -m integrity_recovery verify fixtures/stage5/complete-project
+python -m integrity_recovery checkpoint fixtures/stage5/complete-project /tmp/mfx-checkpoints
+python -m integrity_recovery recover /tmp/mfx-checkpoints/<checkpoint-id> /tmp/mfx-restored-project
 python -m unittest discover -s tests -p 'test_stage5_integrity_recovery.py' -v
 ```
 
-## Status semantics
+The runtime uses the Python standard library.
 
-- COMPLETE: every declared artifact is verified, dependencies resolve, and all required editable roles are present.
-- PARTIAL: recoverable project has missing/corrupt/unhashed assets, unresolved dependencies, or incomplete editable coverage. It cannot be promoted to complete.
-- BLOCKED: required input or precondition is absent, or overwrite would occur.
-- FAILED: an operation failed during execution; source is retained.
-- QUARANTINED: manifest/path/identity ambiguity makes safe processing inappropriate.
+## Manifest contract
 
-A successful copy operation is not proof of complete project recovery. A project that merely renders or plays is not sufficient; editable production roles must also pass.
+A project root contains `project-manifest.json`. Each artifact has a unique `artifact_id`, project-relative `path`, expected `sha256`, optional `size_bytes`, `editable_role`, and `depends_on` references. See `fixtures/stage5/complete-project/project-manifest.json`.
+
+A missing expected hash is NOT_CHECKED, not VERIFIED. Duplicate content hashes are reported but not automatically deduplicated because identical bytes can represent distinct project assets.
+
+## Result semantics
+
+- **COMPLETE:** every declared artifact is verified, dependencies resolve, and all required editable roles are present.
+- **PARTIAL:** recoverable project has missing/corrupt/unhashed assets, unresolved dependencies, or incomplete editable coverage.
+- **BLOCKED:** required input or precondition is absent, or overwrite would occur.
+- **FAILED:** operation failed; source is retained.
+- **QUARANTINED:** invalid manifest, unsafe path, or identity ambiguity makes safe processing inappropriate.
+
+A project that merely plays or renders is not sufficient. Editable production structure must also pass.
+
+## Executed verification recorded in this package
+
+- Stage 5 tests: 15/15 PASS.
+- Inherited Stage 4 tests: 13/13 PASS.
+- Inherited Stage 3 tests: 21/21 PASS.
+- Inherited Stage 2 tests: 6/6 PASS.
+- Combined automated tests: 55/55 PASS.
+- Schema-definition validation: 36/36 PASS.
+- Stage 4 inherited-file comparison: 158/158 identical.
+- Package SHA-256 and ZIP verification reports are supplied separately.
+
+These results are the package's recorded local execution evidence. They are not a claim that the GitHub PR reran the tests.
 
 ## Boundaries / NOT ESTABLISHED
 
-- The manifest format is a Stage 5 package contract and is not yet integrated into the 18 canonical schemas or live MFX-DJ runtime.
+- The Stage 5 project-manifest contract is not yet integrated into the canonical 18 schema families or the live MFX-DJ runtime.
 - Checkpoints are local filesystem snapshots; no background scheduler or OS crash hook is installed.
-- Interrupted render classification identifies a resume candidate but does not resume an audio render engine.
-- Device transfer checks the local project and declared destination ID; it does not connect to another device or prove remote receipt.
-- No cloud sync, conflict merge, plugin binary portability, codec availability, or DAW/audio-device reconstruction is claimed.
+- Interrupted render classification identifies a resume candidate; it does not resume an audio-render engine.
+- Device transfer checks a local declaration; it does not connect to or verify a remote device.
+- Cloud sync, conflict merge, plugin binary portability, codec availability, and full audio-device reconstruction are not established.
 - Power-loss durability and filesystem-specific atomicity have not been tested on Windows, iOS, or Android hardware.
-- Duplicate content is flagged for review; automatic deduplication is intentionally absent.
-- Stage 4's migration registry and transformations are inherited unchanged; Stage 5 does not add per-family migrations.
+- No production readiness or release approval is claimed.
 
-## Baseline and release status
+## Baseline preservation
 
-Stage 5 is a separate copy derived from Stage 4 v0.4.0. Stage 1–4 packages are not modified. The package is an initial executable foundation; production readiness and release approval are not established.
+Stage 5 is a separate v0.5.0 package derived from Stage 4 v0.4.0. Earlier stage packages are preserved as separate baselines and are not modified by this Stage 5 addition.
