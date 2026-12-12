@@ -1,0 +1,11 @@
+{
+  "verification_method": "independent SHA-256 and byte-size re-read",
+  "entries_expected": 201,
+  "entries_verified": 201,
+  "failures": 0,
+  "result": "PASS",
+  "manifest_exclusions": [
+    "manifests/SHA256SUMS",
+    "manifests/SHA256SUMS.json"
+  ]
+}
