@@ -1,0 +1,10 @@
+{
+  "baseline": "Stage 4 v0.4.0",
+  "inherited_non_manifest_files_checked": 158,
+  "identical": 158,
+  "different_or_missing": [],
+  "manifest_files_excluded": "Stage 5 has its own expanded file inventory; Stage 4 manifests remain unchanged in the Stage 4 package.",
+  "stage4_archive_present": true,
+  "stage4_archive_sha256": "f8c0eeb19b184b5edcc1827ddb9ad12a77682c588dc8e464f58aec5744a7e38a",
+  "result": "PASS"
+}

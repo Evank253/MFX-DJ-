@@ -1,0 +1,17 @@
+{
+  "artifacts": [
+    {"artifact_id":"fixture-01","depends_on":[],"editable_role":"original_audio","path":"assets/original_audio.json","sha256":"0a7574b2658801526b44d22c5a870e5c49cceb683e8e8e5bdd274200ce876467","size_bytes":61},
+    {"artifact_id":"fixture-02","depends_on":[],"editable_role":"stems","path":"assets/stems.json","sha256":"d4dc33c31a31b64706cb11eeb9db80b0b4e8a05b281d6e0a8bf3b464ef43bdbf","size_bytes":52},
+    {"artifact_id":"fixture-03","depends_on":[],"editable_role":"midi","path":"assets/midi.json","sha256":"159c469bf00dc17bcc34ebe864f8a6a00136d23406be293ad70b32667a0f8e4e","size_bytes":51},
+    {"artifact_id":"fixture-04","depends_on":[],"editable_role":"beat_pad","path":"assets/beat_pad.json","sha256":"8d853d48b95ffcfa4f3213e427be6474b9d1ffc20fc59bfafd404dfcc134dc6d","size_bytes":55},
+    {"artifact_id":"fixture-05","depends_on":[],"editable_role":"vocal","path":"assets/vocal.json","sha256":"277a22752351dd14d7c84dca708f6f6cf7fdbb00b89dcc3c468e7b2156eccab7","size_bytes":52},
+    {"artifact_id":"fixture-06","depends_on":[],"editable_role":"effects_automation","path":"assets/effects_automation.json","sha256":"e274dc9a325cc999635972173561d639fa3f0493199eb9b7c36e88c2d2284bbf","size_bytes":65},
+    {"artifact_id":"fixture-07","depends_on":[],"editable_role":"arrangement","path":"assets/arrangement.json","sha256":"371762f8fb2479649345ddcca83f8cc38a2259f4d860ebfe979775ab10861936","size_bytes":58},
+    {"artifact_id":"fixture-08","depends_on":[],"editable_role":"ai_production","path":"assets/ai_production.json","sha256":"3994620a9602ccf788e29e99b47cff24b1c730d04f2efb4a09e858503418792f","size_bytes":60},
+    {"artifact_id":"fixture-09","depends_on":[],"editable_role":"plugin_dependencies","path":"assets/plugin_dependencies.json","sha256":"e2fb950a30b24d998dfbb35b28a03703feef9231dc4912e9468aa1ffca5bb2e7","size_bytes":66},
+    {"artifact_id":"fixture-10","depends_on":[],"editable_role":"project_history","path":"assets/project_history.json","sha256":"56b6e82efd28387261d4573ce38cda723b9ec844b71d8469563b746ad1baac6d","size_bytes":62}
+  ],
+  "project_id":"MFX-STAGE5-DEMO-001",
+  "required_editable_roles":["original_audio","stems","midi","beat_pad","vocal","effects_automation","arrangement","ai_production","plugin_dependencies","project_history"],
+  "schema_version":"0.4.0"
+}

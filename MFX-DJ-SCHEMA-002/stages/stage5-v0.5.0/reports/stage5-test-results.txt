@@ -1,0 +1,20 @@
+test_01_whole_project_integrity_complete ... ok
+test_02_missing_asset_partial ... ok
+test_03_corrupt_asset_partial ... ok
+test_04_unresolved_dependency_partial ... ok
+test_05_editability_missing_role_partial ... ok
+test_06_duplicate_ids_quarantined ... ok
+test_07_checkpoint_and_recover_editable ... ok
+test_08_recovery_refuses_overwrite ... ok
+test_09_partial_checkpoint_is_never_promoted_to_complete ... ok
+test_10_transactional_save_preserves_source ... ok
+test_11_transaction_refuses_existing_destination ... ok
+test_12_device_transfer_requires_complete_editable_project ... ok
+test_13_interrupted_render_resume_candidate_not_complete ... ok
+test_14_interrupted_job_without_checkpoint_blocked ... ok
+test_15_invalid_manifest_quarantined ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.061s
+
+OK
