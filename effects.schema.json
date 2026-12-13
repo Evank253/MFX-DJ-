@@ -2,169 +2,115 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.mfx-dj.local/schemas/effects/0.1.0",
   "title": "MFX Effects",
-  "description": "Effects chains with explicit processing order and effect instances.",
-  "type": "object",
-  "x-mfx-schema-id": "MFX-SCH-014",
-  "x-mfx-schema-version": "0.1.0",
-  "x-mfx-owner": "MFX-FX",
-  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
-  "x-mfx-record-types": [
-    "EFFECTS_CHAIN"
-  ],
-  "x-mfx-alias-of-id": [],
-  "properties": {
-    "schema_id": {
-      "const": "MFX-SCH-014"
-    },
-    "record_type": {
-      "enum": [
-        "EFFECTS_CHAIN"
-      ]
-    }
-  },
-  "required": [
-    "id",
-    "record_type",
-    "schema_id",
-    "schema_version",
-    "owner_id",
-    "created_at",
-    "updated_at",
-    "lifecycle_status"
-  ],
+  "description": "Executable Effects family schema. Owner: MFX-FX.",
   "allOf": [
     {
-      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Envelope"
     },
     {
-      "if": {
-        "properties": {
-          "record_type": {
-            "const": "EFFECTS_CHAIN"
-          }
-        },
-        "required": [
-          "record_type"
-        ]
-      },
-      "then": {
-        "$ref": "#/$defs/EffectsChainBody"
-      }
-    }
-  ],
-  "$defs": {
-    "EffectsChainBody": {
       "type": "object",
       "properties": {
-        "record_type": {
-          "const": "EFFECTS_CHAIN"
+        "schema_id": {
+          "const": "MFX-SCH-014"
         },
-        "effects_chain_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        "record_type": {
+          "const": "EFFECT_CHAIN"
         },
         "project_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
         },
-        "revision_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+        "chain_name": {
+          "type": "string"
         },
-        "processing_order": {
+        "instances": {
           "type": "array",
           "items": {
-            "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-          },
-          "uniqueItems": true
-        },
-        "effect_instances": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/EffectInstance"
+            "type": "object",
+            "properties": {
+              "instance_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "effect_type": {
+                "type": "string"
+              },
+              "effect_version": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/SemVer"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "integer",
+                    "string",
+                    "boolean"
+                  ]
+                }
+              },
+              "wet_dry": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "instance_id",
+              "effect_type",
+              "enabled",
+              "parameters",
+              "order"
+            ]
           }
         },
-        "lifecycle_status": {
-          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        "automation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parameter_path": {
+                "type": "string"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tick": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "value": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "tick",
+                    "value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "parameter_path",
+              "points"
+            ]
+          }
         }
       },
       "required": [
-        "effects_chain_id",
+        "schema_id",
+        "record_type",
         "project_id",
-        "revision_id",
-        "processing_order",
-        "effect_instances",
-        "lifecycle_status",
-        "record_type"
-      ],
-      "description": "processing_order is explicit; it must be a permutation of effect_instances."
-    },
-    "EffectInstance": {
-      "type": "object",
-      "properties": {
-        "effect_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-        },
-        "effect_type": {
-          "type": "string",
-          "enum": [
-            "EQ",
-            "COMPRESSION",
-            "LIMITING",
-            "REVERB",
-            "DELAY",
-            "FILTER",
-            "DISTORTION",
-            "MODULATION",
-            "STEREO",
-            "VOCAL_PROCESSING",
-            "OTHER"
-          ]
-        },
-        "effect_version": {
-          "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
-        },
-        "parameters": {
-          "type": "object"
-        },
-        "input_reference": {
-          "anyOf": [
-            {
-              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "output_reference": {
-          "anyOf": [
-            {
-              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "automation_reference": {
-          "anyOf": [
-            {
-              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "effect_id",
-        "effect_type",
-        "effect_version",
-        "parameters",
-        "input_reference",
-        "output_reference",
-        "automation_reference"
+        "instances"
       ]
     }
-  },
-  "additionalProperties": true
+  ],
+  "unevaluatedProperties": true
 }

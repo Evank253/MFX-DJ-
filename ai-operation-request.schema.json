@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/ai-operation-request/0.1.0",
+  "title": "MFX AI Operation Request Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-015.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-015"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "operation_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "requester_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "ASSISTANT",
+        "PRODUCER",
+        "DJ"
+      ]
+    },
+    "input_references": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+      }
+    },
+    "requested_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorization_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "operation_id",
+    "requester_id",
+    "intent",
+    "mode",
+    "input_references"
+  ],
+  "additionalProperties": true
+}

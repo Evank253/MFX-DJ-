@@ -2,80 +2,31 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.mfx-dj.local/schemas/asset/0.1.0",
   "title": "MFX Asset",
-  "description": "Canonical media and production artifact identity, content hash, source classification and lineage references.",
-  "type": "object",
-  "x-mfx-schema-id": "MFX-SCH-003",
-  "x-mfx-schema-version": "0.1.0",
-  "x-mfx-owner": "MFX-ARTIFACT-REGISTRY",
-  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
-  "x-mfx-record-types": [
-    "ASSET"
-  ],
-  "x-mfx-alias-of-id": [
-    "asset_id"
-  ],
-  "properties": {
-    "schema_id": {
-      "const": "MFX-SCH-003"
-    },
-    "record_type": {
-      "enum": [
-        "ASSET"
-      ]
-    }
-  },
-  "required": [
-    "id",
-    "record_type",
-    "schema_id",
-    "schema_version",
-    "owner_id",
-    "created_at",
-    "updated_at",
-    "lifecycle_status"
-  ],
+  "description": "Executable Asset family schema. Owner: MFX-ARTIFACT-REGISTRY.",
   "allOf": [
     {
-      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Envelope"
     },
     {
-      "if": {
-        "properties": {
-          "record_type": {
-            "const": "ASSET"
-          }
-        },
-        "required": [
-          "record_type"
-        ]
-      },
-      "then": {
-        "$ref": "#/$defs/AssetBody"
-      }
-    }
-  ],
-  "$defs": {
-    "AssetBody": {
       "type": "object",
       "properties": {
+        "schema_id": {
+          "const": "MFX-SCH-003"
+        },
         "record_type": {
           "const": "ASSET"
         },
         "asset_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
         },
         "project_id": {
-          "anyOf": [
-            {
-              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
         },
         "asset_type": {
-          "type": "string",
           "enum": [
             "AUDIO",
             "VIDEO",
@@ -95,23 +46,14 @@
         },
         "media_type": {
           "type": "string",
-          "minLength": 3,
-          "maxLength": 128,
-          "pattern": "^[a-z]+/[a-zA-Z0-9][a-zA-Z0-9.+-]*$"
+          "minLength": 1
         },
         "filename": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 255,
-          "pattern": "^[^/\\\\\\\\\\x00]+$"
+          "minLength": 1
         },
         "content_hash": {
-          "$ref": "https://schemas.mfx-dj.local/common/hash/0.1.0#/$defs/ContentHash"
-        },
-        "hash_algorithm": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 32
+          "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Hash"
         },
         "size_bytes": {
           "type": "integer",
@@ -119,11 +61,9 @@
         },
         "storage_reference": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 2048
+          "minLength": 1
         },
         "source_classification": {
-          "type": "string",
           "enum": [
             "ORIGINAL",
             "DERIVED",
@@ -136,42 +76,49 @@
         "source_asset_ids": {
           "type": "array",
           "items": {
-            "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+            "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
           },
           "uniqueItems": true
         },
-        "revision_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-        },
         "preservation_status": {
-          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/PreservationStatus"
+          "enum": [
+            "PROPOSED",
+            "REGISTERED",
+            "HASHED",
+            "VERIFIED",
+            "PRESERVED",
+            "ARCHIVED",
+            "MISSING",
+            "CORRUPTED",
+            "QUARANTINED"
+          ]
         },
         "availability_status": {
-          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/AvailabilityStatus"
-        },
-        "lifecycle_status": {
-          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+          "enum": [
+            "AVAILABLE",
+            "MISSING",
+            "UNREADABLE",
+            "OFFLINE",
+            "UNKNOWN"
+          ]
         }
       },
       "required": [
+        "schema_id",
+        "record_type",
         "asset_id",
         "asset_type",
         "media_type",
         "filename",
         "content_hash",
-        "hash_algorithm",
         "size_bytes",
         "storage_reference",
         "source_classification",
         "source_asset_ids",
-        "revision_id",
         "preservation_status",
-        "availability_status",
-        "lifecycle_status",
-        "record_type"
-      ],
-      "description": "Canonical artifact identity. Hash presence does not establish availability, preservation, authorization or usability."
+        "availability_status"
+      ]
     }
-  },
-  "additionalProperties": true
+  ],
+  "unevaluatedProperties": true
 }

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/project-operation/0.1.0",
+  "title": "MFX Project Operation Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-010.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-010"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "operation_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "operation_type": {
+      "type": "string"
+    },
+    "expected_revision_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "requester_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "project_id",
+    "operation_id",
+    "operation_type",
+    "requester_id"
+  ],
+  "additionalProperties": true
+}

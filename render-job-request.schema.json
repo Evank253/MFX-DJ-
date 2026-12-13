@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/render-job-request/0.1.0",
+  "title": "MFX Render Job Request Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-014.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-014"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "job_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "project_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "source_revision_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "render_type": {
+      "type": "string"
+    },
+    "output_format": {
+      "type": "string"
+    },
+    "settings": {
+      "type": "object"
+    },
+    "requester_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "authorization_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "job_id",
+    "project_id",
+    "source_revision_id",
+    "render_type",
+    "output_format",
+    "settings",
+    "requester_id"
+  ],
+  "additionalProperties": true
+}

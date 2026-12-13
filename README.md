@@ -1,17 +1,12 @@
-# Language bindings: strategy and status
+# MFX-DJ-SCHEMA-002 v0.1.0 — Stage 1 Schema Foundation
 
-**Status: no bindings were generated for v0.1.0.**
+This is a Stage 1 implementation artifact, not a completed release.
 
-No generator was run, so there are no generated types, no generator version, and no binding test results.
-The brief forbids unverified bindings, and none were produced.
+- 18 family schemas are present.
+- 18 interface payload contracts are present.
+- Common envelope definitions are reused through JSON Schema `$ref`.
+- Each family pins its instance `schema_id` with `const`.
+- Audio clock identity is distinct from universal record identity.
+- The original MFX-DJ-SCHEMA-001 v0.1.0 working proposed baseline is not modified.
 
-## Strategy for a future bindings step
-
-1. Generate from `schemas/*.schema.json` and `contracts/*.schema.json` only (the canonical documents).
-2. For each target language, record in this directory: generator name, generator version, command line,
-   input document hashes (from `manifests/SHA256SUMS`), output hashes, and the test run that executed
-   the generated types against `fixtures/valid` and `fixtures/invalid`.
-3. Treat any binding whose generated types accept an `fixtures/invalid` instance as a failed binding.
-4. Shared language types (DATA-001 section 12, item 2) remain an unresolved issue (UD-017).
-
-Target languages and generators are not chosen in this version (see reports/unresolved-issues.md, UD-011).
+Status: PROPOSED IMPLEMENTATION. Cross-record, integrity, authorization, migration, compatibility and full fixture/test systems remain future stages.

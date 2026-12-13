@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/vocal/0.1.0",
+  "title": "MFX Vocal",
+  "description": "Executable Vocal family schema. Owner: MFX-VOICE-STUDIO.",
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Envelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "const": "MFX-SCH-012"
+        },
+        "record_type": {
+          "const": "VOCAL_SESSION"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+        },
+        "session_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recordings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "recording_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "asset_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "take_number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "track_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "recorded_at": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Timestamp"
+              },
+              "source_type": {
+                "enum": [
+                  "MICROPHONE",
+                  "IMPORTED",
+                  "GENERATED_WITH_AUTHORIZATION"
+                ]
+              }
+            },
+            "required": [
+              "recording_id",
+              "asset_id",
+              "take_number",
+              "source_type"
+            ]
+          }
+        },
+        "takes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "take_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "recording_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "label": {
+                "type": "string"
+              },
+              "selected": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "take_id",
+              "recording_id"
+            ]
+          }
+        },
+        "processing": {
+          "type": "object",
+          "properties": {
+            "pitch_correction": {
+              "type": "object"
+            },
+            "timing_correction": {
+              "type": "object"
+            },
+            "formant_shift_semitones": {
+              "type": "number"
+            },
+            "effects_chain_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          }
+        },
+        "voice_model": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "model_id": {
+              "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+            },
+            "model_owner_id": {
+              "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+            },
+            "consent_record_id": {
+              "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+            },
+            "authorized_scopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "model_version": {
+              "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/SemVer"
+            },
+            "status": {
+              "enum": [
+                "ACTIVE",
+                "SUSPENDED",
+                "REVOKED",
+                "EXPIRED"
+              ]
+            },
+            "revoked_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "model_id",
+            "model_owner_id",
+            "consent_record_id",
+            "authorized_scopes",
+            "model_version",
+            "status"
+          ]
+        },
+        "harmony_layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "layer_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "source_take_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "interval_semitones": {
+                "type": "integer"
+              },
+              "pan": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "layer_id",
+              "source_take_id",
+              "interval_semitones"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema_id",
+        "record_type",
+        "project_id",
+        "session_name",
+        "recordings",
+        "takes"
+      ]
+    }
+  ],
+  "unevaluatedProperties": true
+}

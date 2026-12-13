@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/event/0.1.0",
+  "title": "MFX Event Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-004.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-004"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "event_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Timestamp"
+    },
+    "producer": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "correlation_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "producer",
+    "payload"
+  ],
+  "additionalProperties": true
+}

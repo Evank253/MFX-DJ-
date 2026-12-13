@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/plugin-manifest/0.1.0",
+  "title": "MFX Plugin Manifest Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-016.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-016"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "plugin_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/SemVer"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sandbox_required": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "plugin_id",
+    "publisher",
+    "name",
+    "version",
+    "permissions",
+    "sandbox_required"
+  ],
+  "additionalProperties": true
+}

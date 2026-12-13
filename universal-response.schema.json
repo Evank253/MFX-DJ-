@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/universal-response/0.1.0",
+  "title": "MFX Universal Response Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-002.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-002"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "request_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "status": {
+      "enum": [
+        "SUCCESS",
+        "ACCEPTED",
+        "REJECTED",
+        "FAILED",
+        "PENDING"
+      ]
+    },
+    "result": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "correlation_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "request_id",
+    "status"
+  ],
+  "additionalProperties": true
+}

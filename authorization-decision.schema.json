@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/authorization-decision/0.1.0",
+  "title": "MFX Authorization Decision Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-006.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-006"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "authorization_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "decision": {
+      "enum": [
+        "ALLOW",
+        "DENY",
+        "REQUIRES_HUMAN_APPROVAL",
+        "EXPIRED",
+        "REVOKED"
+      ]
+    },
+    "decision_maker": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decided_at": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Timestamp"
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "authorization_id",
+    "decision",
+    "decision_maker",
+    "scope",
+    "decided_at"
+  ],
+  "additionalProperties": true
+}

@@ -1,164 +1,103 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.mfx-dj.local/schemas/ownership/0.1.0",
-  "title": "MFX User and Ownership",
-  "description": "User identity references, ownership relationships and scoped permission references. Credentials must never appear here.",
-  "type": "object",
-  "x-mfx-schema-id": "MFX-SCH-002",
-  "x-mfx-schema-version": "0.1.0",
-  "x-mfx-owner": "MFX-CORE",
-  "x-mfx-owner-status": "PROPOSED_PER_SCHEMA_001_AND_OWNERSHIP_001",
-  "x-mfx-record-types": [
-    "USER_OWNERSHIP"
-  ],
-  "x-mfx-alias-of-id": [],
-  "properties": {
-    "schema_id": {
-      "const": "MFX-SCH-002"
-    },
-    "record_type": {
-      "enum": [
-        "USER_OWNERSHIP"
-      ]
-    }
-  },
-  "required": [
-    "id",
-    "record_type",
-    "schema_id",
-    "schema_version",
-    "owner_id",
-    "created_at",
-    "updated_at",
-    "lifecycle_status"
-  ],
+  "title": "MFX User / Ownership",
+  "description": "Executable User / Ownership family schema. Owner: MFX-CORE.",
   "allOf": [
     {
-      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Envelope"
     },
     {
-      "if": {
-        "properties": {
-          "record_type": {
-            "const": "USER_OWNERSHIP"
-          }
-        },
-        "required": [
-          "record_type"
-        ]
-      },
-      "then": {
-        "$ref": "#/$defs/UserOwnershipBody"
-      }
-    }
-  ],
-  "$defs": {
-    "UserOwnershipBody": {
       "type": "object",
       "properties": {
-        "record_type": {
-          "const": "USER_OWNERSHIP"
+        "schema_id": {
+          "const": "MFX-SCH-002"
         },
-        "user_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UserId"
+        "record_type": {
+          "const": "OWNERSHIP"
+        },
+        "subject_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
         },
         "identity_provider": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 64
+          "minLength": 1
         },
-        "provider_subject": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 256
+        "display_name": {
+          "type": "string"
         },
         "account_status": {
-          "type": "string",
           "enum": [
             "ACTIVE",
             "SUSPENDED",
-            "CLOSED"
+            "CLOSED",
+            "PENDING"
           ]
         },
-        "ownership_relationships": {
+        "ownership_grants": {
           "type": "array",
           "items": {
             "type": "object",
             "properties": {
-              "owned_resource_type": {
-                "type": "string",
+              "resource_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "resource_type": {
+                "type": "string"
+              },
+              "role": {
                 "enum": [
-                  "PROJECT",
-                  "ASSET",
-                  "VOICE_MODEL",
-                  "INSTRUMENT_PRESET",
-                  "EFFECT_PRESET",
-                  "PLUGIN"
+                  "OWNER",
+                  "CO_OWNER",
+                  "EDITOR",
+                  "VIEWER",
+                  "SERVICE"
                 ]
               },
-              "owned_resource_id": {
-                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+              "granted_at": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Timestamp"
               },
-              "ownership_role": {
-                "type": "string",
-                "enum": [
-                  "OWNER"
-                ]
+              "expires_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
               }
             },
             "required": [
-              "owned_resource_type",
-              "owned_resource_id",
-              "ownership_role"
+              "resource_id",
+              "resource_type",
+              "role",
+              "granted_at"
             ]
           }
         },
-        "permission_assignments": {
+        "permission_scopes": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "permission": {
-                "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/PermissionCategory"
-              },
-              "policy_reference": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 256
-              },
-              "scope_project_id": {
-                "anyOf": [
-                  {
-                    "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              }
-            },
-            "required": [
-              "permission",
-              "policy_reference"
-            ]
-          }
+            "type": "string"
+          },
+          "uniqueItems": true
         },
-        "lifecycle_status": {
-          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+        "credential_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Opaque external reference only; never store credentials or secrets here."
         }
       },
       "required": [
-        "user_id",
+        "schema_id",
+        "record_type",
+        "subject_id",
         "identity_provider",
-        "provider_subject",
         "account_status",
-        "ownership_relationships",
-        "permission_assignments",
-        "lifecycle_status",
-        "record_type"
-      ],
-      "description": "Permission assignments are references to authorization policy; they do not prove execution-time authorization."
+        "ownership_grants",
+        "permission_scopes"
+      ]
     }
-  },
-  "additionalProperties": true
+  ],
+  "unevaluatedProperties": true
 }

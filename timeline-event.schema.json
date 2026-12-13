@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/timeline-event/0.1.0",
+  "title": "MFX Timeline Event Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-013.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-013"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "event_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "track_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "start_tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_asset_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "event_id",
+    "track_id",
+    "event_type",
+    "start_tick",
+    "end_tick"
+  ],
+  "additionalProperties": true
+}

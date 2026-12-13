@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/preservation-operation/0.1.0",
+  "title": "MFX Preservation Operation Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-012.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-012"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "operation_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "artifact_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "revision_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "action": {
+      "enum": [
+        "REGISTER",
+        "HASH",
+        "VERIFY",
+        "ARCHIVE",
+        "RESTORE",
+        "RECONSTRUCT"
+      ]
+    },
+    "requested_at": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Timestamp"
+    },
+    "requester_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "operation_id",
+    "artifact_id",
+    "revision_id",
+    "action",
+    "requested_at",
+    "requester_id"
+  ],
+  "additionalProperties": true
+}

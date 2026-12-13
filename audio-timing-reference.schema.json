@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/audio-timing-reference/0.1.0",
+  "title": "MFX Audio Timing Reference Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-009.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-009"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "audio_clock_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "sample_rate": {
+      "type": "integer",
+      "minimum": 8000
+    },
+    "sample_position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "clock_timestamp": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Timestamp"
+    },
+    "latency_samples": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "audio_clock_id",
+    "sample_rate",
+    "sample_position"
+  ],
+  "additionalProperties": true
+}

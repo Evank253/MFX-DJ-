@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/authorization-request/0.1.0",
+  "title": "MFX Authorization Request Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-005.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-005"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "authorization_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "requester_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "action": {
+      "type": "string"
+    },
+    "resource_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requested_at": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Timestamp"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "authorization_id",
+    "requester_id",
+    "action",
+    "resource_id",
+    "scope",
+    "requested_at"
+  ],
+  "additionalProperties": true
+}

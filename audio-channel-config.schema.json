@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/audio-channel-config/0.1.0",
+  "title": "MFX Audio Channel Configuration Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-008.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-008"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "channel_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "project_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "channel_type": {
+      "type": "string"
+    },
+    "input_route": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "output_route": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gain_db": {
+      "type": "number"
+    },
+    "mute": {
+      "type": "boolean"
+    },
+    "solo": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "channel_id",
+    "project_id",
+    "channel_type"
+  ],
+  "additionalProperties": true
+}

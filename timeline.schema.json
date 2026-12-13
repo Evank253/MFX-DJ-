@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/schemas/timeline/0.1.0",
+  "title": "MFX Timeline",
+  "description": "Executable Timeline family schema. Owner: MFX-TIMELINE.",
+  "allOf": [
+    {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Envelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_id": {
+          "const": "MFX-SCH-008"
+        },
+        "record_type": {
+          "const": "TIMELINE"
+        },
+        "timeline_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+        },
+        "project_id": {
+          "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timebase": {
+          "const": "MFX_TICKS"
+        },
+        "ticks_per_quarter_note": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "track_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "track_type": {
+                "enum": [
+                  "AUDIO",
+                  "MIDI",
+                  "VOCAL",
+                  "STEM",
+                  "INSTRUMENT",
+                  "BEAT_PAD",
+                  "AUTOMATION",
+                  "VIDEO",
+                  "REFERENCE"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "event_id": {
+                      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+                    },
+                    "event_type": {
+                      "type": "string"
+                    },
+                    "start_tick": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end_tick": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "source_asset_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "processing_reference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "revision_id": {
+                      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+                    }
+                  },
+                  "required": [
+                    "event_id",
+                    "event_type",
+                    "start_tick",
+                    "end_tick"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "track_id",
+              "track_type"
+            ]
+          }
+        },
+        "tempo_map": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start_tick": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "microseconds_per_quarter": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "start_tick",
+              "microseconds_per_quarter"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "time_signature_map": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start_tick": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "numerator": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "denominator": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "start_tick",
+              "numerator",
+              "denominator"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_id",
+        "record_type",
+        "timeline_id",
+        "project_id",
+        "name",
+        "timebase",
+        "ticks_per_quarter_note",
+        "tracks",
+        "tempo_map",
+        "time_signature_map"
+      ]
+    }
+  ],
+  "unevaluatedProperties": true
+}

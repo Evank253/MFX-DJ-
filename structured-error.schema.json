@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/structured-error/0.1.0",
+  "title": "MFX Structured Error Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-003.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-003"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "error_code": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "INFO",
+        "WARNING",
+        "ERROR",
+        "CRITICAL"
+      ]
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "details": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "error_code",
+    "message",
+    "severity",
+    "retryable"
+  ],
+  "additionalProperties": true
+}

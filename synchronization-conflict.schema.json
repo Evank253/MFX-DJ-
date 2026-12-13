@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.mfx-dj.local/contracts/synchronization-conflict/0.1.0",
+  "title": "MFX Synchronization Conflict Contract",
+  "description": "Shared interface payload contract MFX-CONTRACT-018.",
+  "type": "object",
+  "properties": {
+    "contract_id": {
+      "const": "MFX-CONTRACT-018"
+    },
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "conflict_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "resource_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "source_revision_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "destination_revision_id": {
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+    },
+    "conflict_type": {
+      "type": "string"
+    },
+    "resolution": {
+      "enum": [
+        "UNRESOLVED",
+        "KEEP_SOURCE",
+        "KEEP_DESTINATION",
+        "MERGED",
+        "PRESERVE_BOTH"
+      ]
+    }
+  },
+  "required": [
+    "contract_id",
+    "contract_version",
+    "conflict_id",
+    "resource_id",
+    "source_revision_id",
+    "destination_revision_id",
+    "conflict_type",
+    "resolution"
+  ],
+  "additionalProperties": true
+}

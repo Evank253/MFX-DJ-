@@ -2,68 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.mfx-dj.local/schemas/deck/0.1.0",
   "title": "MFX Deck",
-  "description": "DJ deck configuration and playback state.",
-  "type": "object",
-  "x-mfx-schema-id": "MFX-SCH-005",
-  "x-mfx-schema-version": "0.1.0",
-  "x-mfx-owner": "MFX-DECK",
-  "x-mfx-owner-status": "PROPOSED_PER_OWNERSHIP_001",
-  "x-mfx-record-types": [
-    "DECK"
-  ],
-  "x-mfx-alias-of-id": [],
-  "properties": {
-    "schema_id": {
-      "const": "MFX-SCH-005"
-    },
-    "record_type": {
-      "enum": [
-        "DECK"
-      ]
-    }
-  },
-  "required": [
-    "id",
-    "record_type",
-    "schema_id",
-    "schema_version",
-    "owner_id",
-    "created_at",
-    "updated_at",
-    "lifecycle_status"
-  ],
+  "description": "Executable Deck family schema. Owner: MFX-DECK.",
   "allOf": [
     {
-      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0"
+      "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/Envelope"
     },
     {
-      "if": {
-        "properties": {
-          "record_type": {
-            "const": "DECK"
-          }
-        },
-        "required": [
-          "record_type"
-        ]
-      },
-      "then": {
-        "$ref": "#/$defs/DeckBody"
-      }
-    }
-  ],
-  "$defs": {
-    "DeckBody": {
       "type": "object",
       "properties": {
+        "schema_id": {
+          "const": "MFX-SCH-005"
+        },
         "record_type": {
           "const": "DECK"
         },
-        "deck_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-        },
         "project_id": {
-          "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+          "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
         },
         "deck_number": {
           "type": "integer",
@@ -71,117 +25,122 @@
           "maximum": 4
         },
         "loaded_asset_id": {
-          "anyOf": [
-            {
-              "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-            },
-            {
-              "type": "null"
-            }
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "playback_state": {
+          "enum": [
+            "EMPTY",
+            "LOADED",
+            "PLAYING",
+            "PAUSED",
+            "CUEING",
+            "STOPPED",
+            "ERROR"
           ]
         },
-        "playback_position": {
-          "anyOf": [
-            {
-              "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/AudioPosition"
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "playhead_sample": {
+          "type": "integer",
+          "minimum": 0
         },
-        "tempo": {
-          "type": "number",
-          "minimum": 0,
+        "playhead_clock_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "tempo_bpm": {
+          "type": [
+            "number",
+            "null"
+          ],
           "exclusiveMinimum": 0
         },
-        "pitch_adjustment": {
-          "type": "number"
+        "pitch_percent": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
         },
-        "cue_points": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sync_enabled": {
+          "type": "boolean"
+        },
+        "hot_cues": {
           "type": "array",
           "items": {
             "type": "object",
             "properties": {
               "cue_id": {
-                "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
+              },
+              "position_sample": {
+                "type": "integer",
+                "minimum": 0
               },
               "label": {
-                "type": "string",
-                "minLength": 0,
-                "maxLength": 64
+                "type": "string"
               },
-              "position": {
-                "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/AudioPosition"
+              "color": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
               "cue_id",
-              "position"
+              "position_sample"
             ]
           }
         },
-        "loop_configuration": {
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "loop_in": {
-                  "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/AudioPosition"
-                },
-                "loop_out": {
-                  "$ref": "https://schemas.mfx-dj.local/common/timing/0.1.0#/$defs/AudioPosition"
-                },
-                "active": {
-                  "type": "boolean"
-                }
+        "loops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "loop_id": {
+                "$ref": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0#/$defs/UUID"
               },
-              "required": [
-                "loop_in",
-                "loop_out",
-                "active"
-              ]
+              "start_sample": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_sample": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "enabled": {
+                "type": "boolean"
+              }
             },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "synchronization_state": {
-          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/AudioSynchronizationState"
-        },
-        "playback_state": {
-          "type": "string",
-          "enum": [
-            "EMPTY",
-            "LOADED",
-            "STOPPED",
-            "PLAYING",
-            "PAUSED",
-            "ERROR"
-          ]
-        },
-        "lifecycle_status": {
-          "$ref": "https://schemas.mfx-dj.local/common/lifecycle/0.1.0#/$defs/LifecycleStatus"
+            "required": [
+              "loop_id",
+              "start_sample",
+              "end_sample",
+              "enabled"
+            ]
+          }
         }
       },
       "required": [
-        "deck_id",
+        "schema_id",
+        "record_type",
         "project_id",
         "deck_number",
-        "loaded_asset_id",
-        "playback_position",
-        "tempo",
-        "pitch_adjustment",
-        "cue_points",
-        "loop_configuration",
-        "synchronization_state",
         "playback_state",
-        "lifecycle_status",
-        "record_type"
-      ],
-      "description": "Playback state is distinct from durable deck configuration. Deck positions use audio sample positions."
+        "pitch_percent",
+        "sync_enabled"
+      ]
     }
-  },
-  "additionalProperties": true
+  ],
+  "unevaluatedProperties": true
 }

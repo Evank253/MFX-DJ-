@@ -1,0 +1,11 @@
+test_ai_execution_fails_closed_without_decision (test_stage2_validation.Stage2Tests.test_ai_execution_fails_closed_without_decision) ... ok
+test_cross_record_project_reference (test_stage2_validation.Stage2Tests.test_cross_record_project_reference) ... ok
+test_integrity_verified_and_mismatch (test_stage2_validation.Stage2Tests.test_integrity_verified_and_mismatch) ... ok
+test_semantic_timeline_range (test_stage2_validation.Stage2Tests.test_semantic_timeline_range) ... ok
+test_structural_rejects_unknown_schema (test_stage2_validation.Stage2Tests.test_structural_rejects_unknown_schema) ... ok
+test_unchecked_integrity_is_not_pass (test_stage2_validation.Stage2Tests.test_unchecked_integrity_is_not_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.014s
+
+OK

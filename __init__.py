@@ -1,6 +1,1 @@
-"""MFX-DJ-SCHEMA-002 validation engine (validator version 0.1.0)."""
-VALIDATOR_VERSION = "0.1.0"
-PACKAGE_VERSION = "0.1.0"
-SCHEMA_VERSION = "0.1.0"
-SUPPORTED_SCHEMA_MAJOR = 0
-SUPPORTED_SCHEMA_MINOR = 1
+"""MFX-DJ-SCHEMA-002 validation infrastructure."""

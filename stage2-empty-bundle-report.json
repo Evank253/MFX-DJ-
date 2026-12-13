@@ -1,0 +1,50 @@
+{
+  "report_id": "02d4797b-e490-421a-a6c7-93b1f058d2b7",
+  "generated_at": "2026-12-12T19:07:51.943626+00:00",
+  "package": "MFX-DJ-SCHEMA-002",
+  "package_version": "0.2.0-stage2",
+  "schema_registry_version": "0.1.0",
+  "overall_status": "PASS_WITH_UNCHECKED",
+  "layers": {
+    "STRUCTURAL": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    "SEMANTIC": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    "CROSS_RECORD": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    "AUDIO_TIMELINE": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    "PRESERVATION_INTEGRITY": {
+      "status": "NOT_CHECKED",
+      "errors": 0,
+      "warnings": 0
+    },
+    "AUTHORIZATION": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "record_count": 0,
+  "issue_count": 0,
+  "issues": [],
+  "integrity_results": [],
+  "limitations": [
+    "Authorization checks validate supplied evidence only; no external identity provider or consent repository is queried.",
+    "Cross-record reference checks can only resolve records included in this bundle.",
+    "Integrity checks are NOT_CHECKED unless an explicit local asset_root is supplied.",
+    "Validation is read-only and does not alter source records or assets."
+  ]
+}

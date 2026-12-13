@@ -2,53 +2,96 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.mfx-dj.local/common/record-envelope/0.1.0",
   "title": "MFX Universal Record Envelope",
-  "description": "Universal envelope for persistent records. id is the canonical record identity. Family identifiers (project_id, asset_id, timeline_id, preservation_id) are aliases only where the architecture defines them, and must equal id (semantic validator). lifecycle_status is a string here; each family constrains it to its allowed state set.",
-  "x-mfx-schema-version": "0.1.0",
-  "x-mfx-kind": "common",
-  "type": "object",
-  "properties": {
-    "id": {
-      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-    },
-    "record_type": {
+  "$defs": {
+    "UUID": {
       "type": "string",
-      "pattern": "^[A-Z][A-Z0-9_]*$"
+      "format": "uuid"
     },
-    "schema_id": {
-      "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/SchemaId"
-    },
-    "schema_version": {
-      "$ref": "https://schemas.mfx-dj.local/common/version/0.1.0#/$defs/Version"
-    },
-    "owner_id": {
-      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UserId"
-    },
-    "created_at": {
-      "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
-    },
-    "updated_at": {
-      "$ref": "https://schemas.mfx-dj.local/common/timestamps/0.1.0#/$defs/Timestamp"
-    },
-    "revision_id": {
-      "$ref": "https://schemas.mfx-dj.local/common/identifiers/0.1.0#/$defs/UUID"
-    },
-    "lifecycle_status": {
+    "Timestamp": {
       "type": "string",
-      "minLength": 1
+      "format": "date-time"
     },
-    "metadata": {
-      "type": "object"
+    "SemVer": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "Lifecycle": {
+      "enum": [
+        "DRAFT",
+        "ACTIVE",
+        "ARCHIVED",
+        "SUPERSEDED",
+        "DELETED_PENDING",
+        "DELETED"
+      ]
+    },
+    "Hash": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "encoding": {
+          "const": "hex"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value",
+        "encoding"
+      ],
+      "additionalProperties": false
+    },
+    "Envelope": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_id": {
+          "type": "string",
+          "pattern": "^MFX-SCH-[0-9]{3}$"
+        },
+        "schema_version": {
+          "$ref": "#/$defs/SemVer"
+        },
+        "owner_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "lifecycle_status": {
+          "$ref": "#/$defs/Lifecycle"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "record_type",
+        "schema_id",
+        "schema_version",
+        "owner_id",
+        "created_at",
+        "updated_at",
+        "lifecycle_status"
+      ]
     }
-  },
-  "required": [
-    "id",
-    "record_type",
-    "schema_id",
-    "schema_version",
-    "owner_id",
-    "created_at",
-    "updated_at",
-    "lifecycle_status"
-  ],
-  "additionalProperties": true
+  }
 }
